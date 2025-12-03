@@ -48,9 +48,18 @@ class LinkedList(object):
 
     def deleteAt(self, idx):
         # TODO: delete an item at given index
-        if idx > self.count-1:
-          
+        if idx > self.count:
             return
+        if self.head == None:
+            return
+        else:
+            tempIdx = 0
+            node = self.head
+            while tempIdx < idx-1:
+                node = node.get_next()
+                tempIdx += 1
+            node.set_next(node.get_next().get_next())
+            self.count -= 1
 
     def dump_list(self):
         tempnode = self.head
@@ -73,8 +82,7 @@ print("Finding item: ", itemlist.find(13))
 print("Finding item: ", itemlist.find(78))
 
 # delete an item
-# print("Item count: ", itemlist.get_count())
-# itemlist.deleteAt(3)
-# print("Item count: ", itemlist.get_count())
-# print("Finding item: ", itemlist.find(38))
-# itemlist.dump_list()
+itemlist.deleteAt(3)
+print("Item count: ", itemlist.get_count())
+print("Finding item: ", itemlist.find(38))
+itemlist.dump_list()
